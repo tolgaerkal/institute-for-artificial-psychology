@@ -30,7 +30,7 @@ export default function AppliedResearchPage() {
       <PageHeader
         eyebrow="Applied research"
         title="IAP Behavioral Intelligence"
-        lead="A proposed applied research and technology direction: integrating validated behavioral science into the way artificial intelligent systems are developed, evaluated and maintained."
+        lead="A proposed applied research and technology direction: integrating validated behavioral science into the way artificial intelligence systems are developed, evaluated and maintained."
         crumbs={[{ href: "/applied-research", label: "Applied Research" }]}
       >
         <div className="status-row">

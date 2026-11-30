@@ -78,7 +78,7 @@ export const layers: Layer[] = [
       "Foundation models",
       "Autonomous agents",
       "Multi-agent systems",
-      "Embodied intelligent systems",
+      "Embodied artificial systems",
       "Robotics",
     ],
   },

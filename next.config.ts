@@ -10,6 +10,7 @@ async function redirects() {
     { source: "/framework", destination: "/research-framework", permanent: true },
     { source: "/research/experiment-001", destination: "/research/experiments/001", permanent: true },
     { source: "/thesis", destination: "/founding-thesis", permanent: true },
+    { source: "/foundations", destination: "/scientific-foundations", permanent: true },
     { source: "/safety", destination: "/ai-safety", permanent: true },
     // Browsers request /favicon.ico by default; serve the neutral icon instead of a 404.
     { source: "/favicon.ico", destination: "/icon.svg", permanent: true },

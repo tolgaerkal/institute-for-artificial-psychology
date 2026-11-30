@@ -34,13 +34,14 @@ export function InstitutionalArchitecture() {
         ))}
       </ol>
       <p className="inst__return">
-        <span aria-hidden="true">↺ </span>Applied findings return to the science as new research questions — and as
+        <span aria-hidden="true">↺ </span>Applied findings return to the science as new behavioral observations — and as
         tests of whether its constructs predict anything useful.
       </p>
       <figcaption>
         <strong>Fig. — Institutional architecture.</strong> One institution with a continuous path from theory, through
         controlled experimentation and validated knowledge, to practical application. These are dimensions of a single
-        research initiative, not separate organizations.
+        research initiative, not separate organizations. Scientific programs and any applicable technology are kept
+        distinct: the institute is research-driven, and nothing here is offered as a product.
       </figcaption>
     </figure>
   );

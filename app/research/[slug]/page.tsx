@@ -6,6 +6,7 @@ import { Section } from "@/components/Section";
 import { Status } from "@/components/Status";
 import { disciplines, getDiscipline } from "@/content/disciplines";
 import { pageMetadata } from "@/lib/metadata";
+import { researchThemes } from "@/content/foundations";
 
 type Params = Promise<{ slug: string }>;
 
@@ -91,7 +92,37 @@ export default async function DisciplinePage({ params }: { params: Params }) {
         </div>
       </Section>
 
-      <Section labelledBy="details">
+      <Section labelledBy="contribution">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Beyond biology</span>
+            <h2 id="contribution" style={{ fontSize: "var(--step-3)" }}>
+              Contribution to behavioral science
+            </h2>
+          </div>
+          <div className="prose">
+            <p>{d.contribution}</p>
+            <h3 className="mt-2" style={{ fontSize: "var(--step-1)" }}>
+              Cross-disciplinary themes
+            </h3>
+            <ul className="tag-list">
+              {researchThemes
+                .filter((t) => d.themes.includes(t.id))
+                .map((t) => (
+                  <li key={t.id}>
+                    <Link href={`/research#${t.id}`}>{t.name}</Link>
+                  </li>
+                ))}
+            </ul>
+            <p className="small muted mt-1 mb-0">
+              The domain name borrows from an established field as a starting point. Constructs specific to artificial
+              systems may replace borrowed ones where evidence supports them.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section alt labelledBy="details">
         <h2 id="details" className="visually-hidden">
           Research design
         </h2>
@@ -141,7 +172,7 @@ export default async function DisciplinePage({ params }: { params: Params }) {
         </dl>
       </Section>
 
-      <Section alt>
+      <Section>
         <p className="mb-0">
           <span className="muted small">Next discipline</span>
           <br />

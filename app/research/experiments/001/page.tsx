@@ -3,7 +3,8 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { Status } from "@/components/Status";
 import { JsonLd } from "@/components/JsonLd";
-import { experiment001 as e } from "@/content/program";
+import { experiment001 as e, missionQuestions } from "@/content/program";
+import { EvidenceLadder } from "@/components/diagrams/EvidenceLadder";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -62,6 +63,38 @@ export default function Experiment001Page() {
             </p>
           </div>
         </div>
+      </Section>
+
+      <Section alt labelledBy="mission">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Connection to the broader mission</span>
+            <h2 id="mission" style={{ fontSize: "var(--step-3)" }}>
+              What the founding experiment can investigate
+            </h2>
+          </div>
+          <div>
+            <dl className="dl">
+              {missionQuestions.map((m) => (
+                <div key={m.q}>
+                  <dt>{m.q}</dt>
+                  <dd>{m.why}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="small muted mt-1">
+              These are questions the design could answer. No experimental results exist.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="evidence">
+        <span className="eyebrow">Evidence status</span>
+        <h2 id="evidence" style={{ fontSize: "var(--step-3)" }}>
+          Where the experiment stands
+        </h2>
+        <EvidenceLadder current="planned" subject="Experiment 001" />
       </Section>
 
       <Section alt labelledBy="hypotheses">

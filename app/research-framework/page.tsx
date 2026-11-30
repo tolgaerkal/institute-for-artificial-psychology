@@ -13,6 +13,43 @@ export const metadata = pageMetadata({
   path: "/research-framework",
 });
 
+const supports = [
+  "Scientific literature investigation",
+  "Hypothesis generation",
+  "Competing hypothesis development",
+  "Experimental design",
+  "Behavioral observation",
+  "Computational simulation",
+  "Statistical analysis",
+  "Independent scientific criticism",
+  "Replication",
+  "Theory development",
+  "Knowledge synthesis",
+];
+
+const agentRisks = [
+  {
+    name: "Correlated errors",
+    text: "Agents built on similar models tend to fail in similar ways. Agreement among them can reflect a shared blind spot rather than a correct answer.",
+  },
+  {
+    name: "Shared training data",
+    text: "Agents trained on overlapping corpora may reproduce the same published claims, including incorrect ones, and may recognize benchmark material rather than reason about it.",
+  },
+  {
+    name: "Excessive agreement",
+    text: "Multi-agent discussion can converge on consensus too quickly. Critic roles are measured on whether they actually change conclusions.",
+  },
+  {
+    name: "Circular validation",
+    text: "An agent cannot validate work it, or a near-identical agent, produced. Validation requires independent data, different methods or human review.",
+  },
+  {
+    name: "Confirmation bias",
+    text: "Agents may favor evidence for the working hypothesis. Competing hypotheses are specified before analysis, and disconfirming analyses are required.",
+  },
+];
+
 const recursiveQuestions = [
   "Do research agents exhibit confirmation bias?",
   "Do multi-agent research systems reinforce incorrect hypotheses?",
@@ -108,6 +145,60 @@ export default function ResearchFrameworkPage() {
               Recursive self-evaluation cannot replace independent external validation. A research system that studies
               itself is subject to the very biases it seeks to detect; external replication and human review remain the
               final arbiters.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section alt labelledBy="operating-model">
+        <div className="split">
+          <div>
+            <span className="eyebrow">A proposed scientific operating model</span>
+            <h2 id="operating-model" style={{ fontSize: "var(--step-3)" }}>
+              More than a productivity tool
+            </h2>
+          </div>
+          <div className="prose">
+            <p className="lead">
+              AI-native research is proposed here as a way of organizing science — who generates hypotheses, who
+              criticizes them, who replicates — not merely as a way of doing existing work faster.
+            </p>
+            <p>The proposed infrastructure would support:</p>
+            <ul className="tag-list">
+              {supports.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            <p className="mt-2">
+              Human scientific authority is retained throughout: humans set research direction, conduct ethical review,
+              approve experiments and publication, and remain accountable for every published claim. Whether this
+              operating model produces better science than conventional practice is itself an open, testable question.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="independence">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Limits of agent-based research</span>
+            <h2 id="independence" style={{ fontSize: "var(--step-3)" }}>
+              Many agents are not many independent scientists.
+            </h2>
+          </div>
+          <div>
+            <dl className="dl">
+              {agentRisks.map((x) => (
+                <div key={x.name}>
+                  <dt>{x.name}</dt>
+                  <dd>{x.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="notice mt-2">
+              Multiple agents agreeing does not constitute independent scientific replication. Replication requires
+              independence of data, method and — for key findings — of the research team, which is why external
+              replication by researchers outside the institute remains the standard.
             </p>
           </div>
         </div>

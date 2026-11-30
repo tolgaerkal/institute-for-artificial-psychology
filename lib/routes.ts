@@ -10,6 +10,7 @@ export const routes: { path: string; priority: number }[] = [
   { path: "/publications", priority: 0.7 },
   { path: "/partnerships", priority: 0.8 },
   { path: "/founding-thesis", priority: 0.8 },
+  { path: "/scientific-foundations", priority: 0.8 },
   ...disciplines.map((d) => ({ path: `/research/${d.slug}`, priority: 0.7 })),
   { path: "/research/artificial-behavioral-dynamics", priority: 0.8 },
   { path: "/research/experiments/001", priority: 0.8 },

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { Status } from "@/components/Status";
-import { abd, experiment001 } from "@/content/program";
+import { abd, experiment001, missionQuestions } from "@/content/program";
+import { EvidenceLadder } from "@/components/diagrams/EvidenceLadder";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -50,6 +51,11 @@ export default function ABDPage() {
             <p className="notice">
               That behavioral history carries predictive information beyond isolated evaluation is a research
               hypothesis, not an established scientific conclusion. The program is designed so that it can fail.
+            </p>
+            <p>
+              The program is also the institute&rsquo;s first test of its broader mission. Persistent agents are a case
+              in which behavioral science&rsquo;s emphasis on history, feedback and consequences may matter — or may turn
+              out to add nothing to a computational account.
             </p>
           </div>
         </div>
@@ -99,6 +105,38 @@ export default function ABDPage() {
             </ol>
           </div>
         </div>
+      </Section>
+
+      <Section alt labelledBy="mission">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Connection to the broader mission</span>
+            <h2 id="mission" style={{ fontSize: "var(--step-3)" }}>
+              What the founding experiment can investigate
+            </h2>
+          </div>
+          <div>
+            <dl className="dl">
+              {missionQuestions.map((m) => (
+                <div key={m.q}>
+                  <dt>{m.q}</dt>
+                  <dd>{m.why}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="small muted mt-1">
+              These are questions the design could answer. No experimental results exist.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="evidence">
+        <span className="eyebrow">Evidence status</span>
+        <h2 id="evidence" style={{ fontSize: "var(--step-3)" }}>
+          Where the program stands
+        </h2>
+        <EvidenceLadder current="planned" subject="Artificial Behavioral Dynamics" />
       </Section>
 
       <Section alt labelledBy="first">

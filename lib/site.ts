@@ -1,7 +1,7 @@
 export const SITE_NAME = "Institute for Artificial Psychology";
 export const SITE_SHORT = "IAP";
 export const SITE_DESCRIPTION =
-  "An independent, AI-native research initiative investigating cognition, behavior, adaptation, development and dysfunction in artificial intelligent systems — under human scientific governance.";
+  "An independent, interdisciplinary, AI-native research initiative investigating artificial behavior and advancing the scientific foundations of behavioral science under human scientific governance.";
 
 /** Configured public origin, or null if the institutional domain is not yet set. */
 export const CONFIGURED_SITE_URL: string | null =

@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
+import { Status } from "@/components/Status";
 import { InstitutionalArchitecture } from "@/components/diagrams/InstitutionalArchitecture";
+import { ScienceCycle } from "@/components/diagrams/ScienceCycle";
 import { governancePrinciples } from "@/content/institute";
+import { ambitionLevels, definition, foundingPrinciples } from "@/content/foundations";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "About the Institute",
   description:
-    "Why the Institute for Artificial Psychology exists, why it is independent and interdisciplinary, why it is AI-native, and why human scientific governance remains essential.",
+    "The Institute for Artificial Psychology: its definition of artificial psychology, its mission of advancing behavioral science beyond biology, five founding principles, and why it is independent, AI-native and governed by human scientists.",
   path: "/about",
 });
 
@@ -18,6 +21,7 @@ const reasons = [
     a: [
       "Artificial systems now act autonomously, persist across sessions and interact with one another. Their behavior is increasingly consequential and increasingly difficult to anticipate from architecture or benchmark scores alone.",
       "Psychology and the behavioral sciences have spent more than a century developing methods for studying complex systems from the outside: controlled experiments, validated measurement, longitudinal designs and careful inference about unobserved processes. Whether those methods can generate valid explanations, predictions and interventions for artificial behavior is an open, testable question.",
+      "The question also runs the other way. Behavioral theories were developed almost entirely on biological organisms. Artificial systems offer new experimental environments — systems that can be copied, reset and varied one factor at a time — in which those theories can be tested, extended or shown not to generalize.",
     ],
   },
   {
@@ -56,11 +60,67 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="An independent institution for a question that may define a discipline."
-        lead="The Institute for Artificial Psychology is an independent interdisciplinary research initiative dedicated to the scientific investigation of cognition, behavior, adaptation, development and dysfunction in artificial intelligent systems."
+        lead="The Institute for Artificial Psychology is an independent, interdisciplinary, AI-native research institution dedicated to understanding artificial behavior and investigating how the foundations of behavioral science can evolve beyond biological intelligence."
         crumbs={[{ href: "/about", label: "About" }]}
       />
 
-      <Section labelledBy="proposition">
+      <Section id="definition" labelledBy="definition-title">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Formal definition</span>
+            <h2 id="definition-title" className="definition__term">
+              Artificial psychology
+            </h2>
+            <p className="definition__pos">noun · a proposed scientific discipline</p>
+            <Status kind="proposed" label="Proposed discipline" />
+          </div>
+          <div className="definition prose">
+            <p className="lead">{definition.paragraphs[0]}</p>
+            {definition.paragraphs.slice(1).map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+            <p className="notice">{definition.status}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section alt labelledBy="levels">
+        <span className="eyebrow">Three levels of institutional ambition</span>
+        <h2 id="levels" style={{ fontSize: "var(--step-3)", maxWidth: "24ch" }}>
+          A focused science within a broader mission.
+        </h2>
+        <div className="cols cols--3 levels mt-2">
+          {ambitionLevels.map((l) => (
+            <article key={l.title} className="col">
+              <span className="levels__level">{l.level}</span>
+              <h3>{l.title}</h3>
+              <p className="muted small mb-0">{l.text}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section labelledBy="principles">
+        <span className="eyebrow">Founding principles</span>
+        <h2 id="principles" style={{ fontSize: "var(--step-3)" }}>
+          Five principles
+        </h2>
+        <div className="cols cols--3 mt-2">
+          {foundingPrinciples.map((p) => (
+            <article key={p.n} className="col">
+              <span className="num">Principle {p.n}</span>
+              <h3 style={{ fontSize: "var(--step-1)" }}>{p.title}</h3>
+              {p.text.map((t) => (
+                <p key={t.slice(0, 24)} className="small muted">
+                  {t}
+                </p>
+              ))}
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section alt labelledBy="proposition">
         <div className="split">
           <div>
             <span className="eyebrow">Founding proposition</span>
@@ -79,7 +139,7 @@ export default function AboutPage() {
                 "Large language models",
                 "Foundation models",
                 "Autonomous AI agents",
-                "Persistent intelligent systems",
+                "Persistent artificial systems",
                 "Multi-agent systems",
                 "Embodied intelligence",
                 "Robotics",
@@ -93,7 +153,7 @@ export default function AboutPage() {
       </Section>
 
       {reasons.map((r, i) => (
-        <Section key={r.q} alt={i % 2 === 0} labelledBy={`reason-${i}`}>
+        <Section key={r.q} alt={i % 2 === 1} labelledBy={`reason-${i}`}>
           <div className="split">
             <h2 id={`reason-${i}`} style={{ fontSize: "var(--step-3)" }}>
               {r.q}
@@ -107,7 +167,7 @@ export default function AboutPage() {
         </Section>
       ))}
 
-      <Section labelledBy="complement">
+      <Section alt labelledBy="complement">
         <div className="split">
           <div>
             <span className="eyebrow">Relationship to other fields</span>
@@ -141,11 +201,16 @@ export default function AboutPage() {
               approach asks which regularities in behavior are reliable, predictive and modifiable. The two are most
               useful when their findings can be compared.
             </p>
+            <p>
+              <Link className="arrow-link" href="/scientific-foundations">
+                Foundations of Artificial Psychology: relationships and precedents
+              </Link>
+            </p>
           </div>
         </div>
       </Section>
 
-      <Section alt labelledBy="governance">
+      <Section labelledBy="governance">
         <span className="eyebrow">Proposed governance principles</span>
         <h2 id="governance" style={{ maxWidth: "20ch" }}>
           Principles the institute intends to be held to.
@@ -160,15 +225,18 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section labelledBy="structure">
+      <Section alt labelledBy="structure">
         <span className="eyebrow">Structure</span>
         <h2 id="structure" style={{ fontSize: "var(--step-3)" }}>
           One institution, four dimensions.
         </h2>
         <InstitutionalArchitecture />
+        <div className="mt-3">
+          <ScienceCycle />
+        </div>
       </Section>
 
-      <Section alt labelledBy="people">
+      <Section labelledBy="people">
         <div className="split">
           <div>
             <span className="eyebrow">People</span>

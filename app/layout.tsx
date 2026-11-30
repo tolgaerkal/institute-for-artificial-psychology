@@ -38,11 +38,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: SITE_NAME,
               url: SITE_URL,
               description: SITE_DESCRIPTION,
+              slogan: "Advancing Behavioral Science Beyond Biology.",
+              knowsAbout: [
+                "Artificial psychology",
+                "Behavioral science",
+                "Artificial intelligence",
+                "Machine behavior",
+                "Experimental psychology",
+                "Complex systems",
+              ],
             },
             {
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: SITE_NAME,
+              description: SITE_DESCRIPTION,
               url: SITE_URL,
             },
           ]}

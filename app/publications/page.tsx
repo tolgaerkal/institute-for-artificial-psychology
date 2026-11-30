@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { Status } from "@/components/Status";
@@ -93,6 +94,11 @@ export default function PublicationsPage() {
             <p className="muted">
               IAP aims to contribute to and extend this emerging research landscape, particularly in directions beyond
               single-model language behavior.
+            </p>
+            <p>
+              <Link className="arrow-link" href="/scientific-foundations">
+                Intellectual precedents across sixteen fields
+              </Link>
             </p>
           </div>
           <dl className="dl">

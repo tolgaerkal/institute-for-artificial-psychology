@@ -12,8 +12,8 @@ export function Footer() {
               {SITE_NAME}
             </p>
             <p className="muted small mt-1" style={{ maxWidth: "34ch" }}>
-              An independent research initiative investigating artificial behavior through experimental science,
-              under human scientific governance.
+              An independent, interdisciplinary, AI-native research initiative investigating artificial behavior and
+              advancing the scientific foundations of behavioral science under human scientific governance.
             </p>
           </div>
           <nav aria-label="Institute">
@@ -21,6 +21,7 @@ export function Footer() {
             <ul>
               <li><Link href="/about">About</Link></li>
               <li><Link href="/founding-thesis">Founding Thesis</Link></li>
+              <li><Link href="/scientific-foundations">Scientific Foundations</Link></li>
               <li><Link href="/methodology">Methodology</Link></li>
               <li><Link href="/partnerships">Partnerships</Link></li>
               <li><Link href="/contact">Contact</Link></li>
@@ -30,6 +31,7 @@ export function Footer() {
             <h2>Research</h2>
             <ul>
               <li><Link href="/research">Overview</Link></li>
+              <li><Link href="/research#themes">Cross-disciplinary themes</Link></li>
               {disciplines.map((d) => (
                 <li key={d.slug}>
                   <Link href={`/research/${d.slug}`}>{d.shortTitle}</Link>

@@ -18,6 +18,10 @@ export type Discipline = {
   limitations: string[];
   related: { label: string; href: string }[];
   clarification?: string;
+  /** How the domain contributes to the broader evolution of behavioral science. */
+  contribution: string;
+  /** Cross-disciplinary themes (ids from content/foundations.ts researchThemes). */
+  themes: string[];
 };
 
 export const disciplines: Discipline[] = [
@@ -25,6 +29,9 @@ export const disciplines: Discipline[] = [
     slug: "artificial-cognitive-psychology",
     title: "Artificial Cognitive Psychology",
     shortTitle: "Cognitive Psychology",
+    contribution:
+      "Tests whether cognitive paradigms developed for humans measure the same constructs in artificial systems — and where they do not, locates which features of cognitive theory depend on biological constraints such as limited memory, attention or developmental history.",
+    themes: ["comparative-intelligence", "foundations-of-artificial-behavioral-science"],
     summary:
       "How artificial systems reason, decide, learn and represent uncertainty — studied through controlled behavioral experiments rather than assumed from architecture.",
     investigates: [
@@ -77,6 +84,9 @@ export const disciplines: Discipline[] = [
     slug: "artificial-developmental-psychology",
     title: "Artificial Developmental Psychology",
     shortTitle: "Developmental Psychology",
+    contribution:
+      "Asks whether developmental concepts — stages, sensitive periods, trajectories — describe change in systems that develop through training and interaction rather than maturation, and whether a substrate-independent account of behavioral change is possible.",
+    themes: ["comparative-intelligence", "complex-behavioral-dynamics"],
     summary:
       "How the behavior of persistent systems changes over time — through memory, interaction history, feedback and environment.",
     investigates: [
@@ -126,6 +136,9 @@ export const disciplines: Discipline[] = [
     slug: "artificial-social-psychology",
     title: "Artificial Social Psychology",
     shortTitle: "Social Psychology",
+    contribution:
+      "Provides experimental settings in which group size, composition and communication can be varied precisely, allowing theories of social influence and collective behavior to be tested in populations that biology does not provide.",
+    themes: ["complex-behavioral-dynamics", "comparative-intelligence"],
     summary:
       "What happens when artificial agents interact with one another — cooperation, conflict, conformity and the propagation of information through groups.",
     investigates: [
@@ -175,6 +188,9 @@ export const disciplines: Discipline[] = [
     slug: "artificial-behavioral-pathology",
     title: "Artificial Behavioral Pathology",
     shortTitle: "Behavioral Pathology",
+    contribution:
+      "Develops a non-clinical account of dysfunction — defined relative to specified goals, constraints, environments and measurable consequences — and tests whether concepts of persistence, maintenance and recurrence generalize beyond organisms.",
+    themes: ["complex-behavioral-dynamics", "foundations-of-artificial-behavioral-science"],
     summary:
       "Persistent, maladaptive behavioral patterns in artificial systems — how they arise, how they recur, and whether they can be predicted and corrected.",
     investigates: [
@@ -186,9 +202,9 @@ export const disciplines: Discipline[] = [
       "Recurrent failure patterns",
     ],
     definition:
-      "The proposed systematic study of behavioral patterns in artificial systems that are persistent, recurrent and maladaptive relative to the system's intended function — with attention to their conditions of onset, maintenance and resolution.",
+      "The proposed systematic study of behavioral patterns in artificial systems that are persistent, recurrent and maladaptive relative to specified goals, constraints and environments — with attention to their conditions of onset, maintenance and resolution.",
     clarification:
-      "In this context, ‘pathology’ is an investigative concept for organizing the study of persistent dysfunction. It is not a clinical diagnosis applied to machines, and it implies no claim about suffering, illness or inner experience.",
+      "In this context, ‘pathology’ is an investigative concept for organizing the study of persistent dysfunction. It is not a clinical diagnosis applied to machines, and it implies no claim about suffering, illness or inner experience. Behavioral dysfunction is defined relative to specified goals, constraints and environments, and by its measurable consequences — never by analogy to a human diagnosis.",
     rationale: [
       "Many consequential failures of AI systems are not one-off errors but patterns: the same misbehavior recurring across contexts, resisting correction, or re-emerging after apparent resolution. Isolated error counts do not capture this structure.",
       "Clinical and abnormal psychology have long distinguished transient errors from persistent patterns, and have developed careful methods for describing onset, triggers, maintenance and response to intervention. The proposition is that a disciplined, non-clinical adaptation of this framing may help organize the study of persistent artificial dysfunction.",
@@ -225,6 +241,9 @@ export const disciplines: Discipline[] = [
     slug: "embodied-artificial-psychology",
     title: "Embodied Artificial Psychology",
     shortTitle: "Embodied Psychology",
+    contribution:
+      "Tests embodied-cognition theories in systems whose bodies, sensors and environments can be altered independently — a manipulation unavailable in biological research.",
+    themes: ["comparative-intelligence", "complex-behavioral-dynamics"],
     summary:
       "The behavior of artificial systems that perceive and act in physical environments — and how physical interaction shapes cognition-like processes.",
     investigates: [
@@ -271,6 +290,9 @@ export const disciplines: Discipline[] = [
     slug: "applied-artificial-psychology",
     title: "Applied Artificial Psychology",
     shortTitle: "Applied Psychology",
+    contribution:
+      "Determines whether behavioral constructs survive contact with practice: an account that cannot predict or improve behavior outside the laboratory should be revised or abandoned.",
+    themes: ["foundations-of-artificial-behavioral-science"],
     summary:
       "Translating validated findings into methods for behavioral assessment, prediction, intervention and monitoring across the AI development lifecycle.",
     investigates: [

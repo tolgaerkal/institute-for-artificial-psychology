@@ -1,5 +1,27 @@
 # Testing and validation report
 
+## Update — 29 November 2026 (institutional evolution)
+
+All checks re-run against the production build (`npm run build && npm start`).
+
+| Check | Result |
+| --- | --- |
+| Production build | Pass — 28 static outputs (adds `/scientific-foundations`) |
+| TypeScript / ESLint | Pass, 0 errors, 0 warnings |
+| Internal links and anchors (`check-links`) | 21 pages, 82 anchors, 0 failures |
+| `/foundations` redirect | 308 → `/scientific-foundations` |
+| Sitemap | 21 URLs including `/scientific-foundations` |
+| Playwright, 17 routes × 375/390/768/1024/1440 px | No horizontal overflow, one `<h1>` per page, no skipped heading levels, no console errors |
+| axe-core (WCAG 2.0–2.2 A/AA + best-practice), 17 routes at 390 and 1440 px | 0 violations |
+| Visual review | General Science diagram (SVG ≥720 px, HTML below), system classes, construct table (stacks below 640 px), evidence ladder |
+| References | All 25 DOIs on `/scientific-foundations` resolved against Crossref (DataCite for arXiv:1606.06565) on 29 Nov 2026; titles, authors, volumes and pages taken from the registry records |
+
+Not performed: manual screen-reader testing, real-device testing, Lighthouse.
+
+---
+
+## Original report — 28 November 2026
+
 Date: 28 November 2026 · Build: Next.js 15.5, Node 22 · All checks below were actually run against the final
 production build (`npm run build && npm start`). Nothing is reported as passing that was not executed.
 

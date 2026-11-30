@@ -8,23 +8,25 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Partnerships",
   description:
-    "Building a new scientific discipline together: research collaboration, scientific advising and philanthropic support for the Institute for Artificial Psychology's proposed 18-month founding program.",
+    "An invitation to behavioral and technological scientists to investigate how behavioral science evolves in the presence of artificial intelligence: research collaboration, scientific advising and philanthropic support for IAP's proposed founding program.",
   path: "/partnerships",
 });
 
 const audiences = [
-  "AI researchers",
   "Experimental psychologists",
+  "Clinical psychologists",
+  "Behavioral scientists",
   "Cognitive scientists",
-  "Clinical psychologists and psychoanalysts",
-  "Computational neuroscientists",
-  "Philosophers of mind",
+  "Neuroscientists",
+  "Computational researchers",
+  "AI researchers",
   "Robotics researchers",
-  "Machine learning engineers",
-  "AI safety researchers",
+  "Complex systems scientists",
+  "Statisticians",
+  "Philosophers",
+  "Research universities",
   "Scientific foundations",
   "Philanthropic organizations",
-  "Industry research laboratories",
 ];
 
 export default function PartnershipsPage() {
@@ -33,11 +35,34 @@ export default function PartnershipsPage() {
       <PageHeader
         eyebrow="Partnerships"
         title="Building a New Scientific Discipline Together."
-        lead="IAP is seeking founding research partnerships, scientific advisors and philanthropic support. A field built by a single perspective would not deserve the name."
+lead="An invitation to investigate how behavioral science evolves in the presence of artificial intelligence. IAP is seeking founding research partnerships, scientific advisors and philanthropic support from both the behavioral and the technological sciences."
         crumbs={[{ href: "/partnerships", label: "Partnerships" }]}
       />
 
-      <Section labelledBy="who">
+      <Section labelledBy="invitation">
+        <div className="split">
+          <div>
+            <span className="eyebrow">The invitation</span>
+            <h2 id="invitation" style={{ fontSize: "var(--step-3)" }}>
+              Two communities, one set of questions
+            </h2>
+          </div>
+          <div className="prose">
+            <p className="lead">
+              For behavioral scientists, artificial systems are a new kind of subject and a new kind of experimental
+              environment. For AI researchers, behavioral science offers methods for systems that are increasingly
+              difficult to understand from their construction alone.
+            </p>
+            <p>
+              The institute&rsquo;s questions — which behavioral principles are specific to biology, which may
+              generalize, and which must be rebuilt — cannot be answered from either side alone. A field built by a
+              single perspective would not deserve the name.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section alt labelledBy="who">
         <div className="split">
           <h2 id="who" style={{ fontSize: "var(--step-3)" }}>
             Who we hope to work with
@@ -51,14 +76,15 @@ export default function PartnershipsPage() {
               ))}
             </ul>
             <p className="muted mt-2">
-              Critics are as valuable as collaborators. Researchers who doubt that psychological methods add anything
-              to the study of AI are especially welcome to help design the tests.
+              Critics are as valuable as collaborators. Researchers who challenge the institute&rsquo;s founding
+              propositions — including those who doubt that behavioral methods add anything to the study of AI, or that
+              artificial systems can inform behavioral theory — are especially welcome to help design the tests.
             </p>
           </div>
         </div>
       </Section>
 
-      <Section alt labelledBy="forms">
+      <Section labelledBy="forms">
         <span className="eyebrow">Forms of participation</span>
         <h2 id="forms" style={{ fontSize: "var(--step-3)" }}>
           Three ways to participate
@@ -88,7 +114,7 @@ export default function PartnershipsPage() {
         </div>
       </Section>
 
-      <Section labelledBy="program">
+      <Section alt labelledBy="program">
         <div className="split mb-2">
           <div>
             <span className="eyebrow">Proposed founding research program</span>
@@ -121,6 +147,25 @@ export default function PartnershipsPage() {
             infrastructure, experimental investigation, and validation and dissemination.
           </figcaption>
         </figure>
+      </Section>
+
+      <Section labelledBy="independence">
+        <div className="split">
+          <div>
+            <span className="eyebrow">Scientific independence</span>
+            <h2 id="independence" style={{ fontSize: "var(--step-3)" }}>
+              Independence and conflicts of interest
+            </h2>
+          </div>
+          <div className="prose">
+            <ul>
+              <li>Funders and partners do not determine research questions, methods or conclusions.</li>
+              <li>Results are published whatever their direction, including results unfavorable to a partner or to the institute&rsquo;s own propositions.</li>
+              <li>Funding sources, partner relationships and any financial or professional interest relevant to a study will be disclosed alongside the work they concern.</li>
+              <li>Researchers involved in building or selling a system under study will be identified, and the institute will seek independent replication of findings concerning that system.</li>
+            </ul>
+          </div>
+        </div>
       </Section>
 
       <Section alt labelledBy="act">

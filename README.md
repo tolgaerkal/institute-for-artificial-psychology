@@ -58,12 +58,19 @@ components/
     DiscoveryCycle         Six-stage cycle around the knowledge repository (client; keyboard + mobile text version)
     Lifecycle              AI development lifecycle with the proposed behavioral layer
     Chain                  Linear concept chains (methodology, theory of change)
+    GeneralScience         Toward a General Science of Intelligent Behavior (SVG ≥720px; HTML version below)
+    SystemClasses          Four classes of artificial systems + complexity dimensions (not a hierarchy)
+    ConstructTable         Biological constructs → artificial research questions (all hypotheses)
+    EvidenceLadder         Hypothesis → planned → observed → replicated → validated, with current stage
+    ScienceCycle           Continuous scientific feedback process across the four dimensions
 content/                   All scientific copy as typed data — edit here, not in components
   disciplines.ts           Six proposed research disciplines
   framework.ts             Framework layers, 11 proposed agents, 6 cycle stages
   program.ts               Artificial Behavioral Dynamics, Experiment 001, 18-month timeline
   institute.ts             Institutional dimensions, governance + methodology principles, chains
   publications.ts          Library: external literature + IAP publication categories
+  foundations.ts           Definition, levels of ambition, principles, themes, construct process, method
+                           extensions, operational terms, 16 field relationships, verified references
 lib/
   site.ts                  Site name, navigation, environment-driven URLs
   metadata.ts              Per-page title/description/canonical/Open Graph helper
@@ -75,7 +82,7 @@ scripts/check-links.mjs    Internal link + anchor checker
 
 Primary: `/`, `/about`, `/research`, `/research-framework`, `/methodology`, `/publications`, `/partnerships`
 
-Secondary: `/founding-thesis`, `/research/artificial-cognitive-psychology`, `/research/artificial-developmental-psychology`,
+Secondary: `/founding-thesis`, `/scientific-foundations`, `/research/artificial-cognitive-psychology`, `/research/artificial-developmental-psychology`,
 `/research/artificial-social-psychology`, `/research/artificial-behavioral-pathology`,
 `/research/embodied-artificial-psychology`, `/research/applied-artificial-psychology`,
 `/research/artificial-behavioral-dynamics`, `/research/experiments/001`, `/ai-safety`, `/applied-research`, `/contact`,
@@ -83,7 +90,7 @@ Secondary: `/founding-thesis`, `/research/artificial-cognitive-psychology`, `/re
 
 Generated: `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, `/icon.svg`
 
-Redirects (in `next.config.ts`): `/framework`, `/thesis`, `/safety`, `/research/experiment-001`, `/favicon.ico`. If this
+Redirects (in `next.config.ts`): `/framework`, `/thesis`, `/foundations`, `/safety`, `/research/experiment-001`, `/favicon.ico`. If this
 site replaces an earlier one, add its old URLs there.
 
 ## Content maintenance
@@ -101,6 +108,11 @@ edit:
 4. **Hypotheses are hypotheses.** Pair claims with competing explanations; treat negative results as results.
 5. **No anthropomorphism.** Psychological terms are operational and must earn their place.
 6. **No marketing vocabulary** (revolutionary, cutting-edge, game-changing, unlocking, transforming…).
+
+### Adding a reference to Scientific Foundations
+
+Add it to `references` in `content/foundations.ts` only after checking the DOI against its registry record
+(`https://api.crossref.org/works/<doi>`, or DataCite for arXiv). Reference it by `id` from a field in `fields`.
 
 ### Adding a publication
 

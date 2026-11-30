@@ -75,5 +75,6 @@ export const extensions = [
   { title: "Multi-agent systems", text: "Investigating group-level dynamics that do not appear in any agent alone." },
   { title: "Embodied intelligence", text: "Extending behavioral study to systems that perceive and act in physical or simulated environments." },
   { title: "Recursive scientific investigation", text: "Treating IAP's own research agents as subjects of study." },
+  { title: "Behavioral science beyond biology", text: "Asking what artificial systems reveal about which behavioral principles are specific to biological intelligence." },
   { title: "Validated interventions", text: "Testing whether behavioral findings can support interventions that demonstrably improve reliability." },
 ];

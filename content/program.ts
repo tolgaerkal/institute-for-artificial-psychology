@@ -3,8 +3,17 @@
 export const abd = {
   title: "Artificial Behavioral Dynamics",
   question:
-    "Can the behavioral history of an autonomous intelligent system provide predictive information about its future behavior beyond conventional isolated performance evaluations?",
+    "Can the behavioral history of an autonomous artificial system provide predictive information about its future behavior beyond conventional isolated performance evaluations?",
 };
+
+/** What the founding experiment can investigate for the broader mission. Questions, not findings. */
+export const missionQuestions = [
+  { q: "Whether behavioral history provides predictive information", why: "Tests whether time and interaction history are necessary variables in a science of artificial behavior." },
+  { q: "Whether corrective feedback produces persistent behavioral changes", why: "Bears on whether learning-from-consequences concepts from behavioral science apply to systems that adapt in context." },
+  { q: "Whether these changes generalize beyond individual experimental configurations", why: "Separates behavioral regularities from artifacts of one model, prompt or scaffold." },
+  { q: "Whether traditional behavioral constructs provide added explanatory value", why: "Compares construct-based predictions against simpler computational and statistical baselines." },
+  { q: "Whether new artificial-system-specific constructs are necessary", why: "If existing constructs fail but a robust pattern remains, the construct-development process begins." },
+];
 
 export const experiment001 = {
   id: "001",
